@@ -1,0 +1,13 @@
+# dependencies
+node_modules
+
+# next.js
+.next
+out
+build
+
+# misc
+package-lock.json
+
+# skill de terceiros (mantida como upstream)
+.agents
