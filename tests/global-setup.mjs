@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
+import { lerEnv } from "./env.mjs";
 
 // Porta fixa para o servidor de produção durante os testes.
 // Deve seguir a mesma convenção de tests/home.test.js.
@@ -20,10 +21,15 @@ async function esperarServidor(tentativas = 120) {
 }
 
 export default async function setup() {
+  // O servidor de produção não carrega .env.development (só o next dev
+  // o faz): as variáveis são lidas manualmente. O ambiente atual tem
+  // prioridade (no CI, as variáveis vêm do workflow).
+  const env = { ...lerEnv(), ...process.env };
+
   const servidor = spawn(
     process.execPath,
     ["node_modules/next/dist/bin/next", "start", "--port", TEST_PORT],
-    { stdio: ["ignore", "inherit", "inherit"] },
+    { stdio: ["ignore", "inherit", "inherit"], env },
   );
 
   try {
