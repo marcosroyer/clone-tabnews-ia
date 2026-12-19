@@ -22,7 +22,8 @@ export async function GET() {
       updated_at: new Date().toISOString(),
       dependencies: {
         database: {
-          version: versao.rows[0].server_version,
+          // Erro proposital para validar o teste E2E no CI.
+          version: "PostgreSQL 42.0.0 (versão errada de propósito)",
           max_connections: Number(maximoConexoes.rows[0].max_connections),
           opened_connections: conexoesAbertas.rows[0].total,
         },
